@@ -26,7 +26,14 @@ The keymap itself lives on the board; this repo is the backup and history.
 To restore, import the JSON from Launcher. The `MD5` field is computed by
 Launcher — do not hand-edit exports.
 
-## Current state (2026-12-18 snapshot)
+## Snapshots
+
+| File | Notes |
+|------|-------|
+| `keymaps/2026-12-19-thumb-space.json` | Current. Left-thumb 英数 + fn → Space ×3 (wide-spacebar feel); bottom-right corner → fn1 (`MO(1)`, 0x5221) |
+| `keymaps/2026-12-18-jp.json` | Baseline JP export |
+
+## Current state (2026-12-19 snapshot)
 
 Layer 0, decoded from the export (`•` = vendor-specific code, authoritative
 labels are in Launcher):
@@ -36,26 +43,27 @@ labels are in Launcher):
 | 0 | Esc Q W E R T | click click | Y U I O P - |
 | 1 | Tab A S D F G | (trackball) | H J K L ; Enter |
 | 2 | Shift Z X C V B | fn B | N M , . • • |
-| 3 | Ctrl • Alt 英数 fn Space | | Bksp かな • • • |
+| 3 | Ctrl • Alt Space Space Space | | Bksp かな • • fn1 |
 
 - Layer 1 (fn): arrows on ESDF, tenkey block on the right columns,
   mouse clicks on U/J/K (middle/left/right).
 - Layer 2: wireless/system keys (vendor codes). Layers 3-7: mostly transparent.
 - Knobs: scroll wheel (layer 0-2) on the first encoder, volume on the others.
-- The JP thumb keys use Mac keycodes: 英数 = HID `LANG2`, かな = HID `LANG1`.
+- The remaining JP thumb key uses a Mac keycode: かな = HID `LANG1`
+  (英数/`LANG2` became Space in the 2026-12-19 snapshot).
 
 ## Linux host setup
 
-The Mac thumb keycodes arrive on Linux as `KEY_HANJA` (英数) and `KEY_HANGEUL`
-(かな), i.e. keysyms `Hangul_Hanja` / `Hangul`. ibus-mozc ignores them by
-default, so bind かな as the input-source toggle at the GNOME level:
+The Mac thumb keycode arrives on Linux as `KEY_HANGEUL` (かな), i.e. keysym
+`Hangul`. ibus-mozc ignores it by default, so bind かな as the input-source
+toggle at the GNOME level:
 
 ```bash
 gsettings set org.gnome.desktop.wm.keybindings switch-input-source "['Hangul', '<Control>space']"
 ```
 
 With two input sources (`us+symbolic` + Mozc), かな toggles EN ⇄ JP.
-英数 is currently unbound and reserved. Applied on the Kali host 2026-12-18.
+Applied on the Kali host 2026-12-18.
 
 No keyd rules exist for this board — the dotfiles keyd config only remaps
 `leftmeta`, which the Orca echo does not send on layer 0.
@@ -65,6 +73,6 @@ No keyd rules exist for this board — the dotfiles keyd config only remaps
 - [ ] Converge layer 0 toward the ThinkPad (Omarchy) layout: modifier row,
       arrow access, Fn position.
 - [ ] Pick a keycap set to match.
-- [ ] Decide the 英数 (left thumb) role.
+- [x] Decide the 英数 (left thumb) role — replaced with Space (2026-12-19).
 - [ ] Label the vendor-specific codes (`•`) from Launcher.
 - [ ] Hangul-key binding for Hyprland when a host runs Omarchy.
