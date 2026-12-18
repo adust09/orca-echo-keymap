@@ -30,7 +30,8 @@ Launcher — do not hand-edit exports.
 
 | File | Notes |
 |------|-------|
-| `keymaps/2026-12-19-thumb-space.json` | Current. Left-thumb 英数 + fn → Space ×3 (wide-spacebar feel); bottom-right corner → fn1 (`MO(1)`, 0x5221) |
+| `keymaps/2026-12-19-win-key.json` | Current. Bottom-left vendor key (between Ctrl and Alt) → Win (`LGUI`) |
+| `keymaps/2026-12-19-thumb-space.json` | Left-thumb 英数 + fn → Space ×3 (wide-spacebar feel); bottom-right corner → fn1 (`MO(1)`, 0x5221) |
 | `keymaps/2026-12-18-jp.json` | Baseline JP export |
 
 ## Current state (2026-12-19 snapshot)
@@ -43,7 +44,7 @@ labels are in Launcher):
 | 0 | Esc Q W E R T | click click | Y U I O P - |
 | 1 | Tab A S D F G | (trackball) | H J K L ; Enter |
 | 2 | Shift Z X C V B | fn B | N M , . • • |
-| 3 | Ctrl • Alt Space Space Space | | Bksp かな • • fn1 |
+| 3 | Ctrl Win Alt Space Space Space | | Bksp かな • • fn1 |
 
 - Layer 1 (fn): arrows on ESDF, tenkey block on the right columns,
   mouse clicks on U/J/K (middle/left/right).
@@ -65,8 +66,12 @@ gsettings set org.gnome.desktop.wm.keybindings switch-input-source "['Hangul', '
 With two input sources (`us+symbolic` + Mozc), かな toggles EN ⇄ JP.
 Applied on the Kali host 2026-12-18.
 
-No keyd rules exist for this board — the dotfiles keyd config only remaps
-`leftmeta`, which the Orca echo does not send on layer 0.
+The board now sends `leftmeta` (Win, bottom-left) on layer 0, so the host keyd
+config (`leftmeta = layer(control)`, applied to all keyboards) turns it into a
+Cmd-like Control layer: Win+C/V/X copy/paste/cut, same as the HHKB diamond. In
+terminals use Ctrl+Shift+C/V (Win+C lands on SIGINT). Middle-click paste:
+fn1+U. Exclude the Orca ids (`3434:048d`, `0fac:0ade`) from keyd's `[ids]` if
+Win should instead act as plain Super.
 
 ## Direction
 
